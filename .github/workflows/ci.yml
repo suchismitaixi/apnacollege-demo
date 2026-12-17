@@ -39,6 +39,6 @@ jobs:
 
     steps:
       - name: Notification
-        run: echo "Pipeline execution complted"
+        run: echo "Pipeline execution complted!"
 
 
