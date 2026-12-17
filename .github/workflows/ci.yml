@@ -15,4 +15,12 @@ jobs:
       - name: Print message
         run: echo "Hello Devops"
 
+    test:
+      needs: build
+      runs-on: ubuntu-latest
+
+      steps:
+        - name: test 
+          run: echo "testing done"
+
     
