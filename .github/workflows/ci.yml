@@ -1,5 +1,9 @@
 name: My First CI pipeline
 
+env:
+  APP_NAME: django-notes
+  ENVIRONMENT: development
+
 on:
   push:
     branches:
@@ -15,6 +19,12 @@ jobs:
 
       - name: Print message
         run: echo "Hello Devops"
+
+      - name: Display environment
+        run: |
+          echo "Application: $APP_NAME"
+          echo "Environment: $ENVIRONMENT"
+    
 
   test:
     needs: build
