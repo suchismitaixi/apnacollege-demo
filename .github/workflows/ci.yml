@@ -13,8 +13,8 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Simulate build failure
-        run: exit 1
+      - name: Print message
+        run: echo "Hello Devops"
 
   test:
     needs: build
