@@ -15,7 +15,7 @@ jobs:
       - name: Print message
         run: echo "Hello Devops"
 
-    test:
+   test:
       needs: build
       runs-on: ubuntu-latest
 
