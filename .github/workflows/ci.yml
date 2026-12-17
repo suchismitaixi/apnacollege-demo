@@ -31,4 +31,14 @@ jobs:
       steps:
         - name: Deploy
           run: echo "App deployed successfully"
+  
+  notification:
+    needs: deploy
+    if: always()
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Notification
+        run: echo "Pipeline execution complted"
+
 
