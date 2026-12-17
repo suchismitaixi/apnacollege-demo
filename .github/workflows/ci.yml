@@ -2,7 +2,8 @@ name: My First CI pipeline
 
 on:
   push:
-    branch: main
+    branches:
+      - main
 
 jobs:
   build:
@@ -15,12 +16,11 @@ jobs:
       - name: Print message
         run: echo "Hello Devops"
 
-   test:
-      needs: build
-      runs-on: ubuntu-latest
+  test:
+    needs: build
+    runs-on: ubuntu-latest
 
-      steps:
-        - name: test 
-          run: echo "testing done"
+    steps:
+      - name: test
+        run: echo "testing done"
 
-    
