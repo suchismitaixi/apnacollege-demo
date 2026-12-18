@@ -64,7 +64,7 @@ jobs:
 
     steps:
       - name: Display application version
-        run: echo "Testing version ${{ needs.build.outputs.app_version }}
+        run: echo "Testing version ${{ needs.build.outputs.app_version }}"
 
       - name: Generate test report
         run: |
