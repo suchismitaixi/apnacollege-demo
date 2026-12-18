@@ -1,8 +1,7 @@
 name: My First CI pipeline
 
 env:
-  APP_NAME: django-notes
-  ENVIRONMENT: development
+  APP_NAME: DjangoNotes
 
 on:
   push:
@@ -12,7 +11,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
+    env:
+      ENVIRONMENT: DEV
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -41,9 +41,11 @@ jobs:
          fi  
 
       - name: Print message
-        run: echo "Hello Devops"
+        env:
+            MESSAGE: Hello Devops
+        run: echo "$MESSAGE"
 
-      - name: Display environment
+      - name: Display App name & environment
         run: |
           echo "Application: $APP_NAME"
           echo "Environment: $ENVIRONMENT"
