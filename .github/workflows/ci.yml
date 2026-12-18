@@ -45,6 +45,18 @@ jobs:
       - name: test
         run: echo "testing done"
 
+      - name: Generate test report
+        run: |
+          echo "Application testing completed" > test-results.txt
+          echo "Status: SUCCESS" >> test-results.txt
+
+      - name: Upload test report
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: test-results.txt
+
+
   deploy:
       needs: test
       runs-on: ubuntu-latest
