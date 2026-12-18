@@ -17,6 +17,17 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Check database secret
+        env:
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+        run: |
+         if [ -n "$DB_PASSWORD" ]; then
+           echo "Database secret is configured"
+         else
+           echo "Database secret is missing"
+           exit 1
+         fi  
+
       - name: Print message
         run: echo "Hello Devops"
 
