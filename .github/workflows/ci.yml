@@ -17,9 +17,17 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Successful step
-        if: success()
-        run: echo "Build is running successfully"
+      - name: Display branch name
+        run: echo "Branch is ${{ github.ref }}"
+
+      - name: Display Repo name
+        run: echo "Repo is ${{ github.repository }}"
+
+      - name: Display event name
+        run: echo "Event is ${{ github.event_name }}"
+
+      - name: Display actor
+        run: echo "Triggered by ${{ github.actor }}"
 
       - name: Check database secret
         env:
