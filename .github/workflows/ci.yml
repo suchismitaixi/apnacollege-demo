@@ -21,14 +21,6 @@ jobs:
         if: success()
         run: echo "Build is running successfully"
 
-      - name: Failure demonstration
-        run: exit 1
-
-      - name: Handle failure
-        if: failure()
-        run: echo "Build failed. Handling the error"
-
-
       - name: Check database secret
         env:
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
